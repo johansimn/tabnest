@@ -1,0 +1,11 @@
+{
+  "name": "tabnest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TabNest: context-aware automatic tab groups for Chrome that learn from your groups.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check lib/url.js && node --check lib/categories.js && node --check lib/learning.js && node --check lib/settings.js && node --check lib/classifier.js && node --check lib/planner.js && node --check background/extract.js && node --check background/service-worker.js && node --check popup/popup.js && node --check options/options.js"
+  }
+}

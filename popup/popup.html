@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TabNest</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="../assets/logo.svg" alt="" width="34" height="34">
+        <div class="brand-copy">
+          <span class="brand-name">TabNest</span>
+          <span class="brand-tag">Smart tab groups.</span>
+        </div>
+      </div>
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="Open settings and rules" title="Settings &amp; rules">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.53h.08A1.7 1.7 0 0 0 10.1 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.5 9v.08a1.7 1.7 0 0 0 1.5 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-tab art-one"></span>
+        <span class="art-tab art-two"></span>
+        <span class="art-tab art-three"></span>
+      </div>
+      <div class="hero-top">
+        <span class="eyebrow">Auto-grouping</span>
+        <button id="autoToggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="Auto-grouping" title="Toggle automatic grouping">
+          <span class="switch-knob"></span>
+        </button>
+      </div>
+      <div class="hero-copy">
+        <h1 id="heroTitle">Watching your tabs.</h1>
+        <p id="heroSub">Sorted by context and the groups you make.</p>
+      </div>
+      <div class="hero-foot">
+        <span class="pill">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="3"></rect>
+            <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+          </svg>
+          On-device
+        </span>
+        <span class="pill" id="rulePill">Balanced</span>
+      </div>
+    </section>
+
+    <section class="window-section" aria-labelledby="windowHeading">
+      <div class="section-head">
+        <div class="section-titles">
+          <h2 id="windowHeading">This window</h2>
+          <p id="windowSub">Checking your tabs…</p>
+        </div>
+        <span id="countPill" class="count-pill" hidden></span>
+      </div>
+
+      <div id="groupList" class="group-list" role="list" aria-live="polite" aria-busy="true">
+        <div class="skeleton-row" aria-hidden="true">
+          <span class="skeleton skeleton-icon"></span>
+          <span class="skeleton-lines"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line short"></span></span>
+          <span class="skeleton skeleton-pill"></span>
+        </div>
+        <div class="skeleton-row" aria-hidden="true">
+          <span class="skeleton skeleton-icon"></span>
+          <span class="skeleton-lines"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line short"></span></span>
+          <span class="skeleton skeleton-pill"></span>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty" hidden>
+        <div class="empty-art" aria-hidden="true">
+          <span class="empty-tab empty-a"></span>
+          <span class="empty-tab empty-b"></span>
+          <span class="empty-tab empty-c"></span>
+        </div>
+        <p class="empty-title" id="emptyTitle">Nothing to group yet.</p>
+        <p class="empty-copy" id="emptyCopy">Open two or more tabs about the same thing. They’ll come together here.</p>
+      </div>
+    </section>
+
+    <section class="actions" aria-label="Actions">
+      <button id="groupNowBtn" class="btn btn-primary" type="button">
+        <span class="btn-spinner" aria-hidden="true"></span>
+        <span id="groupNowLabel">Group tabs now</span>
+        <svg class="btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </button>
+      <div class="button-row">
+        <button id="ungroupBtn" class="btn btn-ghost" type="button">Ungroup TabNest groups</button>
+        <button id="settingsLink" class="btn btn-ghost" type="button">Rules &amp; settings</button>
+      </div>
+    </section>
+
+    <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+    <footer class="foot">
+      <span class="foot-mark" aria-hidden="true"></span>
+      <span>Private by design. No accounts. No tracking.</span>
+    </footer>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

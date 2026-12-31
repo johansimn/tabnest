@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TabNest - Settings &amp; rules</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="TabNest settings home">
+          <img src="../assets/logo.svg" alt="" width="36" height="36">
+          <span class="brand-copy">
+            <span class="brand-name">TabNest</span>
+            <span class="brand-tag">Settings &amp; rules</span>
+          </span>
+        </a>
+        <div class="header-actions">
+          <span id="saveStatus" class="save-status" data-state="saved" role="status" aria-live="polite">
+            <span class="save-dot" aria-hidden="true"></span>
+            <span id="saveText">All changes saved</span>
+          </span>
+          <button id="headerGroupNow" class="btn btn-ink btn-small" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"></path>
+            </svg>
+            <span id="headerGroupNowLabel">Group open tabs</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroHeading">
+        <div class="hero-copy">
+          <div id="welcomeBanner" class="welcome" hidden>
+            <span class="welcome-mark" aria-hidden="true">✓</span>
+            <div class="welcome-text">
+              <strong>You’re all set.</strong>
+              <span>TabNest is installed and sorting your open tabs in the background.</span>
+            </div>
+            <button id="welcomeDismiss" class="welcome-x" type="button" aria-label="Dismiss welcome message">×</button>
+          </div>
+          <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Context-aware tab groups</span>
+          <h1 id="heroHeading">Tabs that <span class="hl">make sense.</span></h1>
+          <p class="hero-lead">TabNest reads what each tab is about, not just the site, then gathers the matching ones. Job leads land together. IT docs land together. YouTube Music and YouTube Learning never mix. It also learns from the groups you make.</p>
+          <ul class="hero-points">
+            <li>
+              <span class="point-mark" aria-hidden="true">✓</span>
+              Job Hunt, IT, docs, finance, study and more
+            </li>
+            <li>
+              <span class="point-mark" aria-hidden="true">✓</span>
+              YouTube gets its own group for each topic
+            </li>
+            <li>
+              <span class="point-mark" aria-hidden="true">✓</span>
+              Learns from your own groups, all on this device
+            </li>
+            <li>
+              <span class="point-mark" aria-hidden="true">✓</span>
+              No account, no cloud, no tracking
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <span class="visual-blob blob-coral"></span>
+          <span class="visual-blob blob-yellow"></span>
+          <div class="demo-frame">
+            <div class="demo-bar">
+              <span class="demo-dots"><i></i><i></i><i></i></span>
+              <span class="demo-url">Your tabs, sorted</span>
+              <span class="demo-spark"></span>
+            </div>
+            <div class="demo-title">
+              <span>This window</span>
+              <span class="demo-badge">Auto-grouped</span>
+            </div>
+            <div class="demo-group demo-orange">
+              <span class="demo-mark tint-orange" aria-hidden="true"></span>
+              <span class="demo-copy"><strong>Job Hunt</strong><small>LinkedIn · Greenhouse · careers</small></span>
+              <span class="demo-count">4</span>
+            </div>
+            <div class="demo-group demo-blue">
+              <span class="demo-mark tint-blue" aria-hidden="true"></span>
+              <span class="demo-copy"><strong>IT &amp; Dev</strong><small>GitHub · Stack Overflow · docs</small></span>
+              <span class="demo-count">3</span>
+            </div>
+            <div class="demo-group demo-pink">
+              <span class="demo-mark tint-pink" aria-hidden="true"></span>
+              <span class="demo-copy"><strong>YouTube · Music</strong><small>songs · albums · playlists</small></span>
+              <span class="demo-count">2</span>
+            </div>
+            <div class="demo-group demo-purple">
+              <span class="demo-mark tint-purple" aria-hidden="true"></span>
+              <span class="demo-copy"><strong>YouTube · Learning</strong><small>courses · tutorials · lectures</small></span>
+              <span class="demo-count">3</span>
+            </div>
+            <div class="demo-unsorted">
+              <span class="unsorted-dot"></span>
+              Singles stay ungrouped until a match shows up
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="layout">
+        <aside class="side-nav" aria-label="Settings sections">
+          <nav class="nav">
+            <a href="#general" class="nav-link active" data-target="general">General</a>
+            <a href="#topics" class="nav-link" data-target="topics">Topics</a>
+            <a href="#custom" class="nav-link" data-target="custom">Custom groups</a>
+            <a href="#learning" class="nav-link" data-target="learning">Smart learning</a>
+            <a href="#excluded" class="nav-link" data-target="excluded">Excluded sites</a>
+            <a href="#how" class="nav-link" data-target="how">How it works</a>
+          </nav>
+          <div class="side-note">
+            <strong>Your edits win.</strong>
+            <span>Rename or recolor a group, or drag a tab in or out, and TabNest backs off that group. Groups you made yourself are never renamed or ungrouped. With Smart learning on, TabNest can add matching tabs to them.</span>
+          </div>
+        </aside>
+
+        <div class="content">
+          <section id="general" class="panel" aria-labelledby="generalHeading">
+            <div class="panel-head">
+              <span class="panel-index">01</span>
+              <div>
+                <h2 id="generalHeading">General</h2>
+                <p>How eager TabNest should be, and what it may touch.</p>
+              </div>
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span class="toggle-copy">
+                  <span class="toggle-title">Group tabs automatically</span>
+                  <span class="toggle-desc">Sort matching tabs as you browse and when tabs change.</span>
+                </span>
+                <input id="autoGroup" class="switch" type="checkbox">
+              </label>
+              <label class="toggle-row">
+                <span class="toggle-copy">
+                  <span class="toggle-title">Give YouTube tabs their own topic groups</span>
+                  <span class="toggle-desc">Keep YouTube Music, YouTube Learning and other YouTube topics separate, even when they share a subject with other sites.</span>
+                </span>
+                <input id="splitYouTube" class="switch" type="checkbox">
+              </label>
+              <label class="toggle-row">
+                <span class="toggle-copy">
+                  <span class="toggle-title">Sub-groups for custom groups</span>
+                  <span class="toggle-desc">Put custom groups under a parent name, like Plans · Research. Chrome cannot nest groups, so each child stays its own group.</span>
+                </span>
+                <input id="nestedGroups" class="switch" type="checkbox">
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field-block">
+              <div class="field-head">
+                <span class="field-title" id="sensitivityLabel">Grouping style</span>
+                <span class="field-desc">How sure TabNest should be before it picks a topic.</span>
+              </div>
+              <div class="seg-grid" role="radiogroup" aria-labelledby="sensitivityLabel">
+                <label class="seg-card">
+                  <input type="radio" name="sensitivity" value="strict">
+                  <span class="seg-inner">
+                    <span class="seg-title">Strict</span>
+                    <span class="seg-desc">Only clear, strong signals.</span>
+                  </span>
+                </label>
+                <label class="seg-card">
+                  <input type="radio" name="sensitivity" value="balanced">
+                  <span class="seg-inner">
+                    <span class="seg-title">Balanced</span>
+                    <span class="seg-desc">A smart mix. Recommended.</span>
+                  </span>
+                </label>
+                <label class="seg-card">
+                  <input type="radio" name="sensitivity" value="broad">
+                  <span class="seg-inner">
+                    <span class="seg-title">Broad</span>
+                    <span class="seg-desc">Catch looser matches too.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <div class="field-head">
+                <span class="field-title" id="minTabsLabel">Smallest group</span>
+                <span class="field-desc">Topics with fewer matching tabs than this stay ungrouped.</span>
+              </div>
+              <div class="pill-group" role="radiogroup" aria-labelledby="minTabsLabel">
+                <label class="pill-choice">
+                  <input type="radio" name="minTabs" value="2">
+                  <span>2 tabs</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="radio" name="minTabs" value="3">
+                  <span>3 tabs</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="radio" name="minTabs" value="4">
+                  <span>4 tabs</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section id="topics" class="panel" aria-labelledby="topicsHeading">
+            <div class="panel-head">
+              <span class="panel-index">02</span>
+              <div>
+                <h2 id="topicsHeading">Topics</h2>
+                <p>Built-in topics TabNest can recognize. Turn off any you never want grouped.</p>
+              </div>
+            </div>
+            <div id="topicGrid" class="topic-grid" role="group" aria-label="Built-in topics"></div>
+            <p class="panel-footnote">A topic needs at least your minimum number of matching tabs before a group appears. Custom groups take priority over these topics.</p>
+          </section>
+
+          <section id="custom" class="panel" aria-labelledby="customHeading">
+            <div class="panel-head">
+              <span class="panel-index">03</span>
+              <div>
+                <h2 id="customHeading">Custom groups</h2>
+                <p>Make your own rules for a project, class, client or niche. Custom groups take priority over built-in topics.</p>
+              </div>
+            </div>
+
+            <div id="customList" class="custom-list"></div>
+            <div id="customEmpty" class="custom-empty">
+              <span class="custom-empty-art" aria-hidden="true"></span>
+              <div>
+                <strong>No custom groups yet.</strong>
+                <span>Add websites, keywords or both. Matching tabs will gather under your label.</span>
+              </div>
+            </div>
+
+            <button id="addCustomBtn" class="btn btn-dashed" type="button">
+              <span class="plus" aria-hidden="true">+</span> New custom group
+            </button>
+
+            <form id="customForm" class="custom-form" hidden novalidate>
+              <div class="custom-form-head">
+                <h3 id="customFormTitle">New custom group</h3>
+                <p>Give it a short label, then list the sites, words or phrases that belong to it.</p>
+              </div>
+
+              <label class="form-field">
+                <span class="form-label">Group name</span>
+                <input id="customName" class="text-input" type="text" maxlength="26" placeholder="Design projects" autocomplete="off">
+              </label>
+
+              <label class="form-field" id="customParentField" hidden>
+                <span class="form-label">Parent group <em>optional</em></span>
+                <input id="customParent" class="text-input" type="text" maxlength="26" placeholder="Plans" autocomplete="off">
+                <span class="form-hint">Shown before this group, like Plans · Research.</span>
+              </label>
+
+              <div class="form-field">
+                <span class="form-label" id="colorLabel">Group color</span>
+                <div id="colorPicker" class="color-picker" role="radiogroup" aria-labelledby="colorLabel"></div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-field form-field-grow">
+                  <span class="form-label">Websites <em>optional</em></span>
+                  <textarea id="customDomains" class="text-input text-area" rows="2" placeholder="figma.com, dribbble.com" spellcheck="false"></textarea>
+                  <span class="form-hint">One per line or comma-separated. Subdomains match too.</span>
+                </label>
+                <label class="form-field form-field-grow">
+                  <span class="form-label">Keywords <em>optional</em></span>
+                  <textarea id="customKeywords" class="text-input text-area" rows="2" placeholder="design system, wireframe, figma" spellcheck="false"></textarea>
+                  <span class="form-hint">Matched in titles, URLs, descriptions and page headings.</span>
+                </label>
+              </div>
+
+              <p id="customError" class="form-error" role="alert" hidden></p>
+
+              <div class="form-actions">
+                <button id="customSaveBtn" class="btn btn-ink" type="submit">Add group</button>
+                <button id="customCancelBtn" class="btn btn-quiet" type="button">Cancel</button>
+              </div>
+            </form>
+          </section>
+
+          <section id="learning" class="panel" aria-labelledby="learningHeading">
+            <div class="panel-head">
+              <span class="panel-index">04</span>
+              <div>
+                <h2 id="learningHeading">Smart learning</h2>
+                <p>TabNest learns from groups you make yourself. It studies their sites and title words, then gathers matching tabs under the same name and color. Everything stays on this device.</p>
+              </div>
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span class="toggle-copy">
+                  <span class="toggle-title">Learn from my groups</span>
+                  <span class="toggle-desc">Watch groups you make by hand and remember their patterns. Turn this off to stop learning and ignore saved patterns.</span>
+                </span>
+                <input id="smartLearning" class="switch" type="checkbox">
+              </label>
+            </div>
+
+            <p id="learnedSummary" class="learned-summary" role="status" aria-live="polite"></p>
+            <div id="learnedList" class="learned-list"></div>
+            <div id="learnedEmpty" class="custom-empty">
+              <span class="custom-empty-art" aria-hidden="true"></span>
+              <div>
+                <strong>No learned groups yet.</strong>
+                <span>Make a group in Chrome and it will appear here. TabNest keeps the name and color you chose.</span>
+              </div>
+            </div>
+            <button id="clearLearning" class="btn btn-dashed" type="button" hidden>Forget learned patterns</button>
+            <p class="panel-footnote">Learned groups sit between custom groups and built-in topics. TabNest never renames, recolors or ungroups a group you made. When a group you made matches a learned pattern, new matching tabs join it. Forget a pattern here to stop it. Rename or recolor the Chrome group to teach it again.</p>
+          </section>
+
+          <section id="excluded" class="panel" aria-labelledby="excludedHeading">
+            <div class="panel-head">
+              <span class="panel-index">05</span>
+              <div>
+                <h2 id="excludedHeading">Excluded sites</h2>
+                <p>Tabs from these sites stay ungrouped. Pinned tabs are always left alone.</p>
+              </div>
+            </div>
+            <label class="form-field">
+              <span class="form-label">Never group tabs from these sites</span>
+              <textarea id="blockedDomains" class="text-input text-area blocked-area" rows="4" placeholder="mail.google.com&#10;calendar.google.com&#10;intranet.example.com" spellcheck="false"></textarea>
+            </label>
+            <div class="excluded-foot">
+              <span class="form-hint">One site per line or comma-separated. A full URL works too. Subdomains match.</span>
+              <span id="blockedCount" class="count-note">No sites excluded</span>
+            </div>
+          </section>
+
+          <section id="how" class="panel" aria-labelledby="howHeading">
+            <div class="panel-head">
+              <span class="panel-index">06</span>
+              <div>
+                <h2 id="howHeading">How it works</h2>
+                <p>Simple, explainable scoring. It all runs on your computer.</p>
+              </div>
+            </div>
+
+            <div class="steps">
+              <article class="step">
+                <span class="step-num">1</span>
+                <h3>Reads the context</h3>
+                <p>Each tab is scored from its website, title, headings, description and structured data. On YouTube, the genre and channel help tell a song from a lecture.</p>
+              </article>
+              <article class="step">
+                <span class="step-num">2</span>
+                <h3>Finds the pattern</h3>
+                <p>Matching tabs gather under the strongest topic. Custom rules win, then patterns learned from groups you made. On YouTube, each topic gets its own “YouTube ·” group so Music and Learning stay apart.</p>
+              </article>
+              <article class="step">
+                <span class="step-num">3</span>
+                <h3>Keeps your edits</h3>
+                <p>Rename, recolor or drag a tab in or out of a TabNest group and it becomes yours. Ungrouped tabs stay put until they match again. Your own groups are never renamed or ungrouped, and Smart learning can add matching tabs to them.</p>
+              </article>
+            </div>
+
+            <div class="privacy-row">
+              <span class="privacy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="11" width="14" height="10" rx="3"></rect>
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+                </svg>
+              </span>
+              <div>
+                <strong>Private by design</strong>
+                <span>No servers, no accounts and no analytics. Page details and learned patterns stay on this device and are used only to sort tabs. Excluded sites are never even inspected.</span>
+              </div>
+            </div>
+
+            <div class="shortcut-box">
+              <div class="shortcut-copy">
+                <strong>Keyboard shortcuts</strong>
+                <span>Use <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> to group now and <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd> to ungroup TabNest groups. Change them at <code>chrome://extensions/shortcuts</code>.</span>
+              </div>
+            </div>
+          </section>
+
+          <footer class="page-foot">
+            <span>TabNest 1.0.0</span>
+            <span class="foot-sep">·</span>
+            <span>Built for Chrome</span>
+            <span class="foot-sep">·</span>
+            <span>Runs on this device</span>
+          </footer>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
