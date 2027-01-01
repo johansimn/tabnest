@@ -1,16 +1,121 @@
-# TabNest - Smart Tab Groups
+<h1 align="center">TabNest</h1>
 
-TabNest is a Chrome extension that automatically groups tabs by what they are about and learns from the groups you make. It reads page context (site, URL path, title, headings, description and structured data), not just the domain. Job tabs land in **Job Hunt**. IT and developer tabs land in **IT & Dev**. YouTube Music, YouTube Learning and other YouTube topics each get their own group. Group titles are plain text, with no emoji.
+<p align="center"><strong>Tabs, in their right place.</strong></p>
 
-Everything runs on your computer. There is no account, no TabNest server and no analytics.
+<p align="center">Chrome 116+ &nbsp;·&nbsp; Manifest V3 &nbsp;·&nbsp; No dependencies &nbsp;·&nbsp; Runs on this device</p>
 
----
+<p align="center">
+  <img src="docs/banner.svg" alt="TabNest: tabs, in their right place" width="100%">
+</p>
+
+TabNest is a Chrome extension that turns tab clutter into a calm, legible workspace. It reads what each tab is about, gathers matching tabs into tidy groups, and learns from the groups you make yourself.
+
+No account. No server. No analytics. Just a browser that feels sorted.
+
+## See it in motion
+
+<p align="center">
+  <img src="docs/demo.gif" alt="Original animated tour of TabNest" width="780">
+</p>
+
+<p align="center"><sub>An original short tour of TabNest. Prefer a video file? <a href="docs/demo.mp4">Open the MP4 demo</a>.</sub></p>
+
+## Built to feel obvious
+
+### It reads context, not just domains
+
+A LinkedIn `/jobs` page is a job tab. The LinkedIn feed is social. The Stripe dashboard is finance. TabNest weighs the host, URL path, page title, meta description, headings, social meta, schema.org types, and YouTube genre and channel signals before it chooses a topic.
+
+### It learns the groups you make
+
+Make a group in Chrome and TabNest studies the pattern: its sites, title words, name and color. When new tabs match strongly enough, they join that group or gather under the same plain title. You do not need to configure every rule up front.
+
+### It stays out of your way
+
+Pinned tabs are skipped. Groups you made yourself are left alone. Rename or recolor a TabNest group, or drag a tab in or out, and TabNest treats that as your decision. Your edits win.
+
+### It keeps your data on your computer
+
+There is no account, no TabNest server, no analytics, and no advertising. Your settings, custom rules, learned patterns and page-context cache stay in Chrome storage on this device.
+
+<p align="center">
+  <img src="docs/popup.png" alt="TabNest popup showing Job Hunt, Plans · Jobs, and Plans · Research groups" width="360">
+</p>
+
+<p align="center"><sub>The popup shows what TabNest sees in the current window before or after grouping.</sub></p>
+
+## A home for every kind of tab
+
+TabNest ships with 15 built-in topics. Turn any of them on or off in settings. Custom rules come first, then learned patterns, then built-in topics.
+
+| Group | Color | What it catches |
+| --- | --- | --- |
+| Job Hunt | orange | Job boards, ATS pages, company career pages, job-post titles and JobPosting schema |
+| IT & Dev | blue | Code hosts, API docs, Stack Overflow, programming languages, networking, hardware and troubleshooting |
+| Learning | purple | Courses, tutorials, lectures, study material and learning platforms |
+| Music | pink | Songs, albums, playlists, artists, lyrics and music players |
+| AI Tools | cyan | AI chat apps, image and video generators, model and prompt pages |
+| Shopping | green | Stores, products, carts, orders and deals |
+| Finance | yellow | Banking, investing, taxes, budgeting and invoicing |
+| News | red | News outlets, live coverage, politics and current events |
+| Social | grey | Social networks, feeds, chats and community threads |
+| Travel | cyan | Flights, stays, itineraries and trip planning |
+| Recipes | orange | Recipes, cooking videos, baking and meal ideas |
+| Health | green | Fitness, workouts, nutrition, symptoms and wellbeing |
+| Gaming | purple | Video games, playthroughs, esports, mods and game news |
+| Work & Docs | blue | Documents, spreadsheets, email, calendars and team tools |
+| YouTube Videos | red | YouTube videos that do not fit a clear topic |
+
+YouTube gets its own topic groups by default. YouTube Music, YouTube Learning and other YouTube topics stay separate from regular sites, even when they share a subject. Turn that setting off to merge them.
+
+## Custom groups, with room to grow
+
+<p align="center">
+  <img src="docs/custom-groups.png" alt="TabNest custom groups settings with Plans · Research and Plans · Jobs" width="900">
+</p>
+
+Create a group for a project, class, client or niche. Give it a name, a color, and websites, keywords, or both. Custom rules win over learned and built-in topics. Group titles are plain text, with no emoji.
+
+### Sub-groups for custom groups
+
+Chrome cannot place one tab group inside another. TabNest solves that with a shared parent name. Give **Research** and **Jobs** the parent **Plans**, and Chrome gets two separate groups titled **Plans · Research** and **Plans · Jobs**.
+
+<p align="center">
+  <img src="docs/subgroups.svg" alt="One Plans parent mapped to separate Chrome groups named Plans · Research and Plans · Jobs" width="900">
+</p>
+
+Sub-groups are off by default. Turn on **Sub-groups for custom groups** in **Settings > General** to show the optional **Parent group** field. Turn the setting off and the same groups become plain **Research** and **Jobs**, while the saved parent name is kept for later.
+
+<p align="center">
+  <img src="docs/options-general.png" alt="TabNest General settings with the Sub-groups for custom groups toggle" width="900">
+</p>
+
+## Reference videos
+
+Two short external references from Google and Chrome for Developers. They are not TabNest tutorials. TabNest is an independent project and is not affiliated with Google.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.youtube.com/watch?v=2uly5-xWLnA"><img src="docs/video-tab-groups.svg" alt="Create Tab Groups in Google Chrome"></a>
+      <br><strong>Create Tab Groups in Google Chrome</strong><br>
+      Google Chrome. A short official look at making and naming a tab group.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.youtube.com/watch?v=Ta-YTDhiBIQ"><img src="docs/video-unpacked.svg" alt="Debugging Chrome extensions"></a>
+      <br><strong>Debugging Chrome extensions</strong><br>
+      Chrome for Developers. Load an unpacked extension, reload it and inspect errors.
+    </td>
+  </tr>
+</table>
+
+For a written guide to Chrome's own tab group controls, see [Manage tabs in Chrome](https://support.google.com/chrome/answer/2391819?co=GENIE.Platform%3DDesktop&hl=en).
 
 ## Install
 
 TabNest works in Chrome 116 or newer on Windows, macOS and Linux.
 
-### Load the folder (quickest)
+### Load the folder
 
 1. Keep the `tabnest` folder in a safe place. It contains `manifest.json`.
 2. Open `chrome://extensions` in Chrome.
@@ -19,13 +124,13 @@ TabNest works in Chrome 116 or newer on Windows, macOS and Linux.
 5. Select the `tabnest` folder.
 6. Pin TabNest from the Extensions menu. Open a few tabs about the same topic and the group appears.
 
+New to unpacked extensions? The second reference video above shows the Load unpacked steps at 1:10.
+
 TabNest opens its settings page on first install. Open it again any time from the extension icon, then **Rules & settings**.
 
 ### Load from the ZIP
 
-`tabnest-extension.zip` (in the project folder, next to `tabnest/`) holds the same files. Unzip it into a folder, then load that folder with **Load unpacked**. Unpacked extensions do not update by themselves. After you change a file, press the reload button for TabNest on `chrome://extensions`.
-
----
+`tabnest-extension.zip` (in the project folder, next to `tabnest/`) holds the same extension files. Unzip it into a folder, then load that folder with **Load unpacked**. Unpacked extensions do not update by themselves. After you change a file, press the reload button for TabNest on `chrome://extensions`.
 
 ## Try it
 
@@ -50,61 +155,6 @@ YouTube Music and YouTube Learning never mix, even when the video is about the s
 
 TabNest only learns from groups you make yourself, plus tabs you add by hand to a learned group. It does not learn from its own automatic placements. Learned rules are stored on this device, and you can forget one or all of them in settings.
 
----
-
-## What it does
-
-- **Groups tabs automatically.** New tabs, title changes, finished page loads and closed tabs trigger a short debounce, then TabNest plans and applies groups.
-- **Uses context, not only domains.** A weighted score checks the host, URL path, title, meta description, visible headings, social meta and schema.org types. For example, a LinkedIn `/jobs` page is a job tab, while the LinkedIn feed is social and the Stripe dashboard is finance.
-- **Learns from your groups.** Smart learning looks at groups you make yourself. It records sites (except large shared platforms), title words, the group name and the color. A new tab that matches the pattern strongly enough joins that group or a new group with the same plain title. Matching tabs you add by hand to a learned group strengthen the pattern.
-- **Splits YouTube by topic.** On YouTube, TabNest reads the video genre (music, education, comedy, science & technology, and so on), channel name and title. If the page does not give a channel, it asks YouTube's public oEmbed endpoint for it. With **Give YouTube tabs their own topic groups** on (default), YouTube gets keys like `youtube:music`, `youtube:learning`, `youtube:tech` and `youtube:general`, so its groups stay separate from regular sites. Turn the setting off to merge them with regular topics.
-- **Supports custom groups.** Add a name, color, websites and keywords. Custom rules win over learned and built-in topics. Example: **Design** for `figma.com` plus the keywords `design system` and `wireframe`. Group titles never include emoji. With **Sub-groups for custom groups** on, add an optional parent name so child groups show a shared prefix, like **Plans · Research** and **Plans · Jobs**.
-- **Respects your edits.** See [Your edits win](#your-edits-win).
-- **Shows a live preview.** The popup lists what TabNest sees in the current window before or after grouping. It can turn automatic grouping on or off, run **Group tabs now**, or **Ungroup TabNest groups**.
-
-### Built-in topics
-
-| Group | Color | What it catches |
-| --- | --- | --- |
-| Job Hunt | orange | Job boards (LinkedIn Jobs, Indeed), ATS pages (Greenhouse, Lever, Workday), company career pages, job-post titles and JobPosting schema |
-| IT & Dev | blue | Code hosts, API docs, Stack Overflow, programming languages, networking, hardware, troubleshooting, tech news and reviews |
-| Learning | purple | Courses, tutorials, lectures, study material and learning platforms |
-| Music | pink | Songs, albums, playlists, artists, lyrics and music players |
-| AI Tools | cyan | AI chat apps, image and video generators, model and prompt pages |
-| Shopping | green | Stores, products, carts, orders and deals |
-| Finance | yellow | Banking, investing, taxes, budgeting and invoicing |
-| News | red | News outlets, live coverage, politics and current events |
-| Social | grey | Social networks, feeds, chats and community threads |
-| Travel | cyan | Flights, stays, itineraries and trip planning |
-| Recipes | orange | Recipes, cooking videos, baking and meal ideas |
-| Health | green | Fitness, workouts, nutrition, symptoms and wellbeing |
-| Gaming | purple | Video games, playthroughs, esports, mods and game news |
-| Work & Docs | blue | Documents, spreadsheets, email, calendars and team tools |
-| YouTube Videos | red | YouTube videos that do not fit a clear topic (fallback for YouTube only) |
-
-Each built-in topic has its own keywords, domains and optional URL rules in `lib/categories.js`.
-
-### YouTube examples
-
-- `Adele - Hello` with genre `Music` to **YouTube · Music**
-- `Python Full Course for Beginners` with genre `Education` to **YouTube · Learning**
-- `How to install Python on Windows 11` with genre `Science & Technology` to **YouTube · IT & Dev**
-- `Keyboard Cat!` with genre `Comedy` to **YouTube · Videos**
-- A video titled `Yoga for Beginners` on the Howto & Style channel goes to Health, not Learning, when Yoga/Health terms are the strongest signals.
-- With **Give YouTube tabs their own topic groups** off, the same tabs join **Music**, **Learning**, **IT & Dev** and **Videos** with non-YouTube tabs.
-
-### Grouping options
-
-| Setting | Choices | Default | Effect |
-| --- | --- | --- | --- |
-| Grouping style | Strict, Balanced, Broad | Balanced | Minimum score needed to pick a topic: 8, 5 or 3 |
-| Smallest group | 2, 3 or 4 tabs | 2 tabs | Topics with fewer matching tabs stay ungrouped |
-| Sub-groups for custom groups | On or off | Off | Put custom groups under a parent name, like Plans · Research |
-
-All three are in **Settings > General**. Strong signals such as a matching job-board domain or a job-post schema score well above the threshold. Weak single words need more support.
-
----
-
 ## Your edits win
 
 TabNest stores its own group metadata, so it can tell the difference between its work and yours.
@@ -121,8 +171,6 @@ TabNest stores its own group metadata, so it can tell the difference between its
 - **Group tabs now** is a forced sort: it uses the current rules and clears suppressions.
 - **Forget a learned pattern** in settings stops TabNest from using it. The matching group you made must be renamed or recolored before TabNest learns it again.
 - Chrome can shorten long group titles. A shortened title does not count as a rename.
-
----
 
 ## Popup
 
@@ -141,22 +189,26 @@ Keyboard shortcuts (change them at `chrome://extensions/shortcuts`):
 | `Alt+Shift+G` | Group tabs now |
 | `Alt+Shift+U` | Ungroup TabNest groups |
 
-The toolbar badge flashes `✓` after grouping and `↩` after ungrouping.
-
----
+The toolbar badge briefly shows a check mark after grouping and a return arrow after ungrouping.
 
 ## Settings page
 
-- **General**: auto-grouping, separate YouTube topic groups, sub-groups for custom groups, grouping style, smallest group.
+- **General**: auto-grouping, separate YouTube topic groups, sub-groups for custom groups, grouping style and smallest group.
 - **Topics**: turn any of the 15 built-in topics on or off. Changes apply right away.
-- **Custom groups**: add, edit or delete your own rules. Use websites, keywords or both. A group needs a name and at least one website or keyword. When sub-groups are on, each group can have an optional parent name. Up to 40 custom groups are supported. Color swatches use Chrome's tab group colors.
+- **Custom groups**: add, edit or delete your own rules. Use websites, keywords or both. A group needs a name and at least one website or keyword. When sub-groups are on, each group can have an optional parent name. Up to 40 custom groups are supported.
 - **Smart learning**: turn learning on or off, review saved patterns, forget one pattern or forget all of them. Learned patterns show their top sites, title words and how many tabs they came from.
 - **Excluded sites**: one site per line or comma-separated. A full URL works too. Subdomains match. Example: `mail.google.com` blocks `https://mail.google.com/...`; `example.com/jobs` blocks only that path and below. Excluded tabs are never inspected or used for learning.
 - **How it works**: a short explanation plus the keyboard shortcuts.
 
 Changes save automatically. The header shows **Saving…**, **All changes saved**, or **Couldn’t save**. The **Group open tabs** button in the header runs the same forced sort as the popup button.
 
----
+| Setting | Choices | Default | Effect |
+| --- | --- | --- | --- |
+| Grouping style | Strict, Balanced, Broad | Balanced | Minimum score needed to pick a topic: 8, 5 or 3 |
+| Smallest group | 2, 3 or 4 tabs | 2 tabs | Topics with fewer matching tabs stay ungrouped |
+| Sub-groups for custom groups | On or off | Off | Put custom groups under a parent name, like Plans · Research |
+
+Strong signals such as a matching job-board domain or a job-post schema score well above the threshold. Weak single words need more support.
 
 ## How grouping works
 
@@ -181,8 +233,6 @@ Matching is whole-word and whole-phrase. For example, `ai` does not match `email
 
 Clearing extension data resets everything. Removing the extension removes its data.
 
----
-
 ## Permissions and privacy
 
 | Permission | Why TabNest needs it |
@@ -200,8 +250,6 @@ Clearing extension data resets everything. Removing the extension removes its da
 - Chrome's own pages (`chrome://...`, the Web Store and other extensions' pages) cannot be inspected and are skipped. Local `file://` pages and `view-source:` pages are skipped too.
 - One optional network request exists: for a YouTube video whose page has no channel name, TabNest calls YouTube's public oEmbed endpoint (`https://www.youtube.com/oembed`) to get the channel name. That request goes to YouTube, not to a TabNest server. No tab data is sent anywhere else.
 
----
-
 ## Development
 
 The extension has no build step and no runtime dependencies.
@@ -216,28 +264,30 @@ Requires Node.js 20 or newer for the tests. The extension itself only needs Chro
 
 ### Project layout
 
-```
+```text
 tabnest/
+├── README.md
 ├── manifest.json              Chrome Manifest V3 definition
+├── package.json               Test and syntax-check scripts
 ├── background/
 │   ├── service-worker.js      Event handling, metadata cache, learning loop, plan apply, messages, shortcuts
 │   └── extract.js             Read-only page metadata extractor (injected)
 ├── lib/
 │   ├── url.js                 URL parsing, domain/path rules, YouTube host and kind helpers
 │   ├── categories.js          Built-in topic rules, colors, plain group title formatting
-│   ├── learning.js            On-device group learning, pattern storage, anchors and dismissals
 │   ├── classifier.js          Weighted context scoring, custom and learned rules, topic selection
 │   ├── planner.js             Pure grouping planner and popup preview summary
 │   └── settings.js            Defaults, sanitizing, custom groups, input parsing
-├── popup/                     Toolbar popup (HTML, CSS, JS)
 ├── options/                   Settings page (HTML, CSS, JS)
+├── popup/                     Toolbar popup (HTML, CSS, JS)
+├── docs/                      README screenshots and original demo media
 ├── assets/logo.svg            Brand mark used in the UI
-├── icons/                    16, 32, 48 and 128 px extension icons
+├── icons/                     16, 32, 48 and 128 px extension icons
 ├── scripts/icon.html          Source page used to render the icons
 └── tests/                     Node tests (classifier, planner, settings, learning)
 ```
 
-`tabnest-extension.zip` sits next to the `tabnest` folder and contains only the files Chrome needs: `manifest.json`, `background/`, `lib/`, `popup/`, `options/`, `assets/` and `icons/`.
+`tabnest-extension.zip` sits next to the `tabnest` folder and contains only the files Chrome needs: `manifest.json`, `background/`, `lib/`, `popup/`, `options/`, `assets/` and `icons/`. The `docs/` folder is for the README and is not included in the extension package.
 
 ### Verification notes
 
@@ -245,6 +295,7 @@ tabnest/
 - A browser pass in Chrome for Testing 159 on an isolated profile passed: a plain **Job Hunt** title; learning a manual **Recipes** group; matching tabs joining the user group across two sites; auto-creating a learned **Recipes** group after closing the source group; the rule and group following a rename and recolor to **Weeknight Cooking**; settings and popup views in light, dark and 390 px mobile with no horizontal overflow; **Forget** removing the learned pattern and the TabNest-added tab while the user group and its original tabs stayed.
 - Earlier browser passes covered new-tab joins, pause/resume, Group now, Ungroup all, custom groups, YouTube split, manual group protection, rename/recolor release, drag-in fixed tabs and drag-out suppression.
 - Sub-groups were checked in Chrome for Testing 159 on an isolated profile with real tabs: Research and Jobs under Plans formed separate Chrome groups titled **Plans · Research** and **Plans · Jobs**, and turning the option off changed the same groups to **Research** and **Jobs**. The General toggle also shows and hides the custom parent field.
+- The README screenshots were captured from the extension in Chrome for Testing 159 with an isolated profile and local test tabs. The animated demo is an original piece built for this README from TabNest's UI and visual style.
 - Not verified in a browser: keyboard shortcuts and live YouTube tabs. Real LinkedIn and Greenhouse pages were not opened; job classification is tested with controlled pages and unit tests.
 
 ### Known limits

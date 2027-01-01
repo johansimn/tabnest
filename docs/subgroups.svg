@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 720" width="1400" height="720" role="img" aria-label="Sub-groups diagram: one Plans parent with separate Research and Jobs Chrome groups">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1400" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5F7FB"/>
+      <stop offset="1" stop-color="#EEF3FA"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 590) rotate(-35) scale(520 340)">
+      <stop offset="0" stop-color="#0A84FF" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#0A84FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auraPurple" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 150) rotate(150) scale(460 300)">
+      <stop offset="0" stop-color="#BF5AF2" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#BF5AF2" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cardShadow" x="40" y="150" width="1040" height="500" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#1D1D1F" flood-opacity="0.1"/>
+    </filter>
+    <filter id="smallShadow" x="480" y="150" width="880" height="460" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#1D1D1F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="720" fill="url(#canvas)"/>
+  <rect width="1400" height="720" fill="url(#aura)"/>
+  <rect width="1400" height="720" fill="url(#auraPurple)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="80" y="94" font-size="50" font-weight="720" letter-spacing="-1.8" fill="#1D1D1F">One parent. Separate Chrome groups.</text>
+    <text x="80" y="139" font-size="23" font-weight="450" letter-spacing="-0.2" fill="#6E6E73">Chrome cannot nest tab groups. TabNest adds a shared parent prefix instead.</text>
+
+    <path d="M430 380 C476 380 478 276 528 276" fill="none" stroke="#B8C2D1" stroke-width="4" stroke-linecap="round"/>
+    <path d="M430 380 C476 380 478 486 528 486" fill="none" stroke="#B8C2D1" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="430" cy="380" r="7" fill="#0A84FF"/>
+    <circle cx="528" cy="276" r="7" fill="#32ADE6"/>
+    <circle cx="528" cy="486" r="7" fill="#BF5AF2"/>
+
+    <g filter="url(#cardShadow)">
+      <rect x="80" y="190" width="350" height="380" rx="34" fill="#FFFFFF" stroke="#E3E7EF"/>
+      <rect x="120" y="230" width="60" height="60" rx="17" fill="#E7EFFF"/>
+      <circle cx="150" cy="260" r="14" fill="#0A84FF"/>
+      <circle cx="150" cy="260" r="21" fill="none" stroke="#0A84FF" stroke-opacity="0.24" stroke-width="3"/>
+      <text x="120" y="345" font-size="44" font-weight="700" letter-spacing="-1.2" fill="#1D1D1F">Plans</text>
+      <text x="120" y="378" font-size="20" font-weight="500" fill="#86868B">Parent name</text>
+      <rect x="120" y="418" width="270" height="56" rx="18" fill="#F5F8FC" stroke="#E3E7EF"/>
+      <circle cx="150" cy="446" r="8" fill="#32ADE6"/>
+      <text x="170" y="453" font-size="21" font-weight="600" fill="#1D1D1F">Research</text>
+      <rect x="120" y="486" width="270" height="56" rx="18" fill="#F5F8FC" stroke="#E3E7EF"/>
+      <circle cx="150" cy="514" r="8" fill="#BF5AF2"/>
+      <text x="170" y="521" font-size="21" font-weight="600" fill="#1D1D1F">Jobs</text>
+    </g>
+
+    <g filter="url(#smallShadow)">
+      <rect x="548" y="182" width="772" height="188" rx="30" fill="#FFFFFF" stroke="#E3E7EF"/>
+      <rect x="578" y="212" width="304" height="52" rx="26" fill="#E1F5FA" stroke="#9ADBEA"/>
+      <circle cx="605" cy="238" r="8" fill="#0FA5C4"/>
+      <text x="623" y="247" font-size="24" font-weight="680" letter-spacing="-0.4" fill="#08758C">Plans · Research</text>
+      <rect x="578" y="286" width="330" height="54" rx="16" fill="#F4F6FA" stroke="#E7EAF0"/>
+      <circle cx="601" cy="313" r="5" fill="#32ADE6"/>
+      <text x="616" y="320" font-size="18" font-weight="520" fill="#424245">Research Methods Notes</text>
+      <rect x="922" y="286" width="250" height="54" rx="16" fill="#F4F6FA" stroke="#E7EAF0"/>
+      <circle cx="945" cy="313" r="5" fill="#32ADE6"/>
+      <text x="960" y="320" font-size="18" font-weight="520" fill="#424245">Research Plan Draft</text>
+      <text x="1262" y="239" font-size="16" font-weight="600" fill="#86868B" text-anchor="end">Chrome group 1</text>
+    </g>
+
+    <g filter="url(#smallShadow)">
+      <rect x="548" y="398" width="772" height="188" rx="30" fill="#FFFFFF" stroke="#E3E7EF"/>
+      <rect x="578" y="428" width="252" height="52" rx="26" fill="#F0EAFD" stroke="#D6C2F7"/>
+      <circle cx="605" cy="454" r="8" fill="#8A63E8"/>
+      <text x="623" y="463" font-size="24" font-weight="680" letter-spacing="-0.4" fill="#5F3FBB">Plans · Jobs</text>
+      <rect x="578" y="502" width="258" height="54" rx="16" fill="#F4F6FA" stroke="#E7EAF0"/>
+      <circle cx="601" cy="529" r="5" fill="#BF5AF2"/>
+      <text x="616" y="536" font-size="18" font-weight="520" fill="#424245">Jobs Open Roles</text>
+      <rect x="850" y="502" width="210" height="54" rx="16" fill="#F4F6FA" stroke="#E7EAF0"/>
+      <circle cx="873" cy="529" r="5" fill="#BF5AF2"/>
+      <text x="888" y="536" font-size="18" font-weight="520" fill="#424245">Jobs at Beta</text>
+      <text x="1262" y="455" font-size="16" font-weight="600" fill="#86868B" text-anchor="end">Chrome group 2</text>
+    </g>
+
+    <text x="700" y="668" font-size="21" font-weight="500" fill="#6E6E73" text-anchor="middle">Turn the setting off and the titles become plain Research and Jobs.</text>
+  </g>
+</svg>
