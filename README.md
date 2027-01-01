@@ -130,7 +130,7 @@ TabNest opens its settings page on first install. Open it again any time from th
 
 ### Load from the ZIP
 
-`tabnest-extension.zip` (in the project folder, next to `tabnest/`) holds the same extension files. Unzip it into a folder, then load that folder with **Load unpacked**. Unpacked extensions do not update by themselves. After you change a file, press the reload button for TabNest on `chrome://extensions`.
+Download [tabnest-extension.zip](https://github.com/johansimn/tabnest/releases/latest/download/tabnest-extension.zip) from the [latest release](https://github.com/johansimn/tabnest/releases/latest). The ZIP is not stored in the repository; it is attached to each release. It holds the same extension files as the `tabnest` folder. Unzip it into a folder, then load that folder with **Load unpacked** as above. Unpacked extensions do not update by themselves. To update, replace the files in the folder, then press the reload button for TabNest on `chrome://extensions`.
 
 ## Try it
 
@@ -287,7 +287,7 @@ tabnest/
 └── tests/                     Node tests (classifier, planner, settings, learning)
 ```
 
-`tabnest-extension.zip` sits next to the `tabnest` folder and contains only the files Chrome needs: `manifest.json`, `background/`, `lib/`, `popup/`, `options/`, `assets/` and `icons/`. The `docs/` folder is for the README and is not included in the extension package.
+The [latest release](https://github.com/johansimn/tabnest/releases/latest) attaches `tabnest-extension.zip`, which contains only the files Chrome needs: `manifest.json`, `background/`, `lib/`, `popup/`, `options/`, `assets/` and `icons/`. The `docs/` folder is for the README and is not included in the extension package.
 
 ### Verification notes
 
